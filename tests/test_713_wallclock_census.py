@@ -195,6 +195,8 @@ REGISTRY = {
     'py_router/qfn_fanout/lattice_method.py': (
         'reporting', "a part's `secs` and `lattice_secs` on its QFN_FANOUT_PATH line and in "
         "JSON_SUMMARY's fanout_paths; nothing compares them"),
+    'py_router/negotiated_plan.py': ('reporting', "stats['seconds'] and the "
+                                     "negotiated plan's summary print"),
     'py_router/leg_rip.py': ('reporting', 'per-rip ms print'),
     'py_router/net_rescue.py': ('reporting', "per-net timing and summary['time']"),
     'py_router/pour_guard.py': (
