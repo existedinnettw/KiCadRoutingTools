@@ -58,6 +58,7 @@ def make_stub(outcomes, calls, inputs=None, ledgers=None):
             cl.record(used[0])
         rp.LAST_REGRESSED_SIGNAL_NETS = list(regressed)
         rp.LAST_RIPPED_STILL_OPEN = list(still_open)
+        rp.LAST_NET_WIDTHS_BY_NAME = {text: {"track_width": 0.25}}
         with open(output_file, 'w') as f:
             f.write(text)
         with open(os.path.splitext(output_file)[0] + '_routetrace.json', 'w') as f:
@@ -105,6 +106,7 @@ def main():
     check('better: retry result returned', res == (2, 0), res)
     check('better: records are the retry\'s', rp.LAST_REGRESSED_SIGNAL_NETS == [],
           rp.LAST_REGRESSED_SIGNAL_NETS)
+    check('better: widths follow retry', 'retry' in rp.LAST_NET_WIDTHS_BY_NAME)
     check('better: env restored', env is None, env)
 
     # 2. retry not better -> first kept, first's records restored
@@ -115,6 +117,8 @@ def main():
     check('worse: first records restored',
           rp.LAST_REGRESSED_SIGNAL_NETS == ['/A'] and rp.LAST_RIPPED_STILL_OPEN == [],
           (rp.LAST_REGRESSED_SIGNAL_NETS, rp.LAST_RIPPED_STILL_OPEN))
+
+    check('worse: widths follow first pass', 'first' in rp.LAST_NET_WIDTHS_BY_NAME)
 
     # 3. nothing lost -> no retry
     calls, res, text, _ = run_case('clean', [([], [], 'first')])

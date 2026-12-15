@@ -4834,9 +4834,9 @@ def _no_net_loss_retry(args, kwargs, first_result, retry_input=None, ledger_befo
     if not first_lost:
         return first_result
     global LAST_RIPPED_STILL_OPEN, LAST_RIPPED_RECONNECT, LAST_RIPPED_CUSTODY, \
-        LAST_REGRESSED_SIGNAL_NETS, LAST_NET_CLEARANCES_BY_NAME
+        LAST_REGRESSED_SIGNAL_NETS, LAST_NET_CLEARANCES_BY_NAME, LAST_NET_WIDTHS_BY_NAME
     first_state = (LAST_RIPPED_STILL_OPEN, LAST_RIPPED_RECONNECT, LAST_RIPPED_CUSTODY,
-                   LAST_REGRESSED_SIGNAL_NETS, LAST_NET_CLEARANCES_BY_NAME)
+                   LAST_REGRESSED_SIGNAL_NETS, LAST_NET_CLEARANCES_BY_NAME, LAST_NET_WIDTHS_BY_NAME)
     first_ledger = _cl.get_min()
 
     def set_ledger(v):
@@ -4878,7 +4878,7 @@ def _no_net_loss_retry(args, kwargs, first_result, retry_input=None, ledger_befo
         print(f"No-net-loss retry: not better (lost {len(retry_lost)}); keeping "
               f"the first pass.")
         (LAST_RIPPED_STILL_OPEN, LAST_RIPPED_RECONNECT, LAST_RIPPED_CUSTODY,
-         LAST_REGRESSED_SIGNAL_NETS, LAST_NET_CLEARANCES_BY_NAME) = first_state
+         LAST_REGRESSED_SIGNAL_NETS, LAST_NET_CLEARANCES_BY_NAME, LAST_NET_WIDTHS_BY_NAME) = first_state
         set_ledger(first_ledger)
         return first_result
     finally:
